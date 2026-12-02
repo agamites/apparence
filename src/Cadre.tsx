@@ -1,7 +1,7 @@
-import { useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { type Brique, type EntreeMenu, MENU, entreeActive } from './menu.ts';
 import { deconnecter } from './session.ts';
-import { enregistrerTheme, modeAffiche, themeDuCookie } from './theme.ts';
+import { EVENEMENT_THEME, enregistrerTheme, modeAffiche, themeDuCookie, type Theme } from './theme.ts';
 
 /** Le portrait de Lovecraft : la Plateforme le sert à la racine du site, pour les deux briques. */
 export const PORTRAIT = '/lovecraft.jpg';
@@ -32,6 +32,11 @@ export function Cadre(p: CadreProps) {
   const chemin = p.chemin ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
   const active = entreeActive(chemin, menu);
   const [theme, setTheme] = useState(themeDuCookie);
+  useEffect(() => {
+    const suivre = (e: Event) => setTheme((e as CustomEvent<Theme>).detail);
+    addEventListener(EVENEMENT_THEME, suivre);
+    return () => removeEventListener(EVENEMENT_THEME, suivre);
+  }, []);
   const sombre = modeAffiche(theme) === 'sombre';
   const basculer = () => {
     const t = { ...theme, mode: sombre ? ('clair' as const) : ('sombre' as const) };

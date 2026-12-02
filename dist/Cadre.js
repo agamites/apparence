@@ -1,8 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MENU, entreeActive } from "./menu.js";
 import { deconnecter } from "./session.js";
-import { enregistrerTheme, modeAffiche, themeDuCookie } from "./theme.js";
+import { EVENEMENT_THEME, enregistrerTheme, modeAffiche, themeDuCookie } from "./theme.js";
 /** Le portrait de Lovecraft : la Plateforme le sert à la racine du site, pour les deux briques. */
 export const PORTRAIT = '/lovecraft.jpg';
 /** L'en-tête avec le menu commun, le contenu de la page, puis le pied de page. */
@@ -11,6 +11,11 @@ export function Cadre(p) {
     const chemin = p.chemin ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
     const active = entreeActive(chemin, menu);
     const [theme, setTheme] = useState(themeDuCookie);
+    useEffect(() => {
+        const suivre = (e) => setTheme(e.detail);
+        addEventListener(EVENEMENT_THEME, suivre);
+        return () => removeEventListener(EVENEMENT_THEME, suivre);
+    }, []);
     const sombre = modeAffiche(theme) === 'sombre';
     const basculer = () => {
         const t = { ...theme, mode: sombre ? 'clair' : 'sombre' };

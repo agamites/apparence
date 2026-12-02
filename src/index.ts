@@ -6,6 +6,7 @@ export { MENU, entreeActive, type Brique, type EntreeMenu } from './menu.ts';
 export { API_PLATEFORME, allerALaConnexion, appelAvecSession, deconnecter, moi, type Moi } from './session.ts';
 export {
   COOKIE_THEME,
+  EVENEMENT_THEME,
   MODES,
   PALETTES,
   SCRIPT_THEME,

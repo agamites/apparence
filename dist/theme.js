@@ -43,7 +43,10 @@ export function appliquerTheme(t) {
     document.documentElement.dataset.palette = t.palette;
     document.documentElement.dataset.mode = t.mode;
     document.cookie = `${COOKIE_THEME}=${ecrireTheme(t)}; path=/; max-age=31536000; samesite=lax`;
+    dispatchEvent(new CustomEvent(EVENEMENT_THEME, { detail: t }));
 }
+/** Prévient les écrans ouverts (la bascule de l'en-tête, « Mon compte ») qu'un thème vient d'être posé. */
+export const EVENEMENT_THEME = 'agamites:theme';
 /** Le mode qui s'affiche vraiment (« auto » résolu d'après l'appareil). */
 export function modeAffiche(t) {
     if (t.mode !== 'auto')

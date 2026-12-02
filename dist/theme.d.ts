@@ -58,6 +58,8 @@ export declare const ecrireTheme: (t: Theme) => string;
 export declare function themeDuCookie(): Theme;
 /** Pose le thème sur la page et le retient dans le cookie de l'appareil (un an, tout le site). */
 export declare function appliquerTheme(t: Theme): void;
+/** Prévient les écrans ouverts (la bascule de l'en-tête, « Mon compte ») qu'un thème vient d'être posé. */
+export declare const EVENEMENT_THEME = "agamites:theme";
 /** Le mode qui s'affiche vraiment (« auto » résolu d'après l'appareil). */
 export declare function modeAffiche(t: Theme): 'clair' | 'sombre';
 /**
