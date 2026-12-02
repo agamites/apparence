@@ -6,7 +6,7 @@ Pour le joueur, c'est un seul site : même en-tête, même menu, mêmes couleurs
 ## Installer
 
 ```
-npm install -D https://codeload.github.com/agamites/apparence/tar.gz/cf4c1cfa6d5c49c14d8150386c92afbd312e4de7
+npm install -D https://codeload.github.com/agamites/apparence/tar.gz/26474525f0cc65cd82825268d3a438d1c3dd3875
 ```
 
 Le dépôt est public : aucune clé ni aucun `git` ne sont nécessaires, ni en local ni dans une image Docker. L'adresse désigne une version précise (le numéro du commit). Pour passer à une version plus récente, on remplace ce numéro par celui du dernier commit de `main`, indiqué en tête de [l'historique](https://github.com/agamites/apparence/commits/main).
