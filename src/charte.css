@@ -23,7 +23,8 @@
   --ambre-fond: #f3e6c8;
   --sang: #b3261e;
   --sang-fond: #f4dcd6;
-  --entete: #f6efe1; /* fond de l'en-tête, clair sur la lettrine : préparé pour les thèmes */
+  --entete: #f6efe1; /* fond de l'en-tête */
+  --ornement: #a48346; /* décor seulement, jamais pour du texte utile */
 
   --police-titre: 'Alegreya SC', Georgia, 'Palatino Linotype', serif;
   --police-texte: 'Alegreya', Georgia, 'Palatino Linotype', serif;
@@ -150,12 +151,28 @@ p {
   color: var(--rubrique);
   text-decoration: underline;
 }
+.bascule-mode {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--filet);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sepia);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bascule-mode:hover {
+  color: var(--encre);
+  border-color: var(--filet-champ);
+}
 .initiale {
   width: 34px;
   height: 34px;
   border-radius: 50%;
   background: var(--encre);
-  color: var(--entete);
+  color: var(--velin);
   display: grid;
   place-items: center;
   font-family: var(--police-titre);
@@ -463,4 +480,545 @@ p {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ===== Les thèmes (1.6.0) : 8 palettes d'ambiance, chacune en clair et en sombre (proposition d'Albert, plateforme#1).
+   Choix sur la page : <html data-palette="sylve" data-mode="clair|sombre|auto"> ; « auto » suit l'appareil.
+   Une palette ne fait que redonner des valeurs aux variables ci-dessus : aucun écran à reprendre.
+   Les valeurs viennent de agamites/regles, docs/themes/generer.py (contrôle de lisibilité WCAG AA). ===== */
+
+/* Parchemin — crème, encre brune, rubrique rouge (le classique (charte Grimoire actuelle)) */
+[data-palette='parchemin'] {
+  --parchemin: #efe5d1;
+  --velin: #f8f2e6;
+  --papier: #fffdf8;
+  --entete: #f6efe1;
+  --encre: #2a2118;
+  --sepia: #6a5a46;
+  --rubrique: #8e2b1e;
+  --rubrique-sombre: #5e1a11;
+  --filet: #c9b791;
+  --filet-champ: #9c8a66;
+  --indisponible: #d8cbb0;
+  --ornement: #a48346;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='parchemin'][data-mode='sombre'] {
+  --parchemin: #1b1712;
+  --velin: #25201a;
+  --papier: #2e2820;
+  --entete: #211c16;
+  --encre: #ecdfc6;
+  --sepia: #b8a688;
+  --rubrique: #e8907a;
+  --rubrique-sombre: #f2ab98;
+  --filet: #4a3f31;
+  --filet-champ: #83735b;
+  --indisponible: #3a3228;
+  --ornement: #c9a05a;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='parchemin']:not([data-mode='clair']) {
+    --parchemin: #1b1712;
+    --velin: #25201a;
+    --papier: #2e2820;
+    --entete: #211c16;
+    --encre: #ecdfc6;
+    --sepia: #b8a688;
+    --rubrique: #e8907a;
+    --rubrique-sombre: #f2ab98;
+    --filet: #4a3f31;
+    --filet-champ: #83735b;
+    --indisponible: #3a3228;
+    --ornement: #c9a05a;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
+}
+
+/* Sylve — verts mousse, écorce, or pâle (elfes, druides, rôdeurs) */
+[data-palette='sylve'] {
+  --parchemin: #e6ebd9;
+  --velin: #f3f6ea;
+  --papier: #fcfdf8;
+  --entete: #edf1e2;
+  --encre: #1f2a1c;
+  --sepia: #4f5e45;
+  --rubrique: #2f6b3a;
+  --rubrique-sombre: #1f4d28;
+  --filet: #b8c4a0;
+  --filet-champ: #85946d;
+  --indisponible: #d3dac4;
+  --ornement: #a38639;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='sylve'][data-mode='sombre'] {
+  --parchemin: #111a13;
+  --velin: #19241b;
+  --papier: #203024;
+  --entete: #152019;
+  --encre: #dfe8d4;
+  --sepia: #a3b394;
+  --rubrique: #86c68f;
+  --rubrique-sombre: #a3d6aa;
+  --filet: #34463a;
+  --filet-champ: #667e6a;
+  --indisponible: #2a362d;
+  --ornement: #d4b860;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='sylve']:not([data-mode='clair']) {
+    --parchemin: #111a13;
+    --velin: #19241b;
+    --papier: #203024;
+    --entete: #152019;
+    --encre: #dfe8d4;
+    --sepia: #a3b394;
+    --rubrique: #86c68f;
+    --rubrique-sombre: #a3d6aa;
+    --filet: #34463a;
+    --filet-champ: #667e6a;
+    --indisponible: #2a362d;
+    --ornement: #d4b860;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
+}
+
+/* Forge et roche — gris granit, cuivre, braise (nains) */
+[data-palette='forge'] {
+  --parchemin: #e4e2df;
+  --velin: #f2f1ef;
+  --papier: #fbfbfa;
+  --entete: #ebe9e6;
+  --encre: #22201e;
+  --sepia: #55504a;
+  --rubrique: #9a4a1c;
+  --rubrique-sombre: #73340f;
+  --filet: #bdb7af;
+  --filet-champ: #8f877d;
+  --indisponible: #d5d1cc;
+  --ornement: #b0702e;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='forge'][data-mode='sombre'] {
+  --parchemin: #161514;
+  --velin: #201e1c;
+  --papier: #2a2725;
+  --entete: #1b1918;
+  --encre: #e7e2dc;
+  --sepia: #aaa198;
+  --rubrique: #ea9157;
+  --rubrique-sombre: #f3ab7c;
+  --filet: #3d3935;
+  --filet-champ: #79746e;
+  --indisponible: #33302d;
+  --ornement: #d08a4a;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='forge']:not([data-mode='clair']) {
+    --parchemin: #161514;
+    --velin: #201e1c;
+    --papier: #2a2725;
+    --entete: #1b1918;
+    --encre: #e7e2dc;
+    --sepia: #aaa198;
+    --rubrique: #ea9157;
+    --rubrique-sombre: #f3ab7c;
+    --filet: #3d3935;
+    --filet-champ: #79746e;
+    --indisponible: #33302d;
+    --ornement: #d08a4a;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
+}
+
+/* Comté — vert prairie, blé, brique (halfelins) */
+[data-palette='comte'] {
+  --parchemin: #f1e9d0;
+  --velin: #faf6ea;
+  --papier: #fffdf6;
+  --entete: #f6f0dd;
+  --encre: #2b2618;
+  --sepia: #5f5640;
+  --rubrique: #4a7020;
+  --rubrique-sombre: #355316;
+  --filet: #d3c49a;
+  --filet-champ: #9c8e6c;
+  --indisponible: #e3d9bc;
+  --ornement: #a6532e;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='comte'][data-mode='sombre'] {
+  --parchemin: #1c1a12;
+  --velin: #26231a;
+  --papier: #302c21;
+  --entete: #211e16;
+  --encre: #efe6cc;
+  --sepia: #b9ad8c;
+  --rubrique: #a9cf6e;
+  --rubrique-sombre: #c0dd91;
+  --filet: #48422f;
+  --filet-champ: #82785e;
+  --indisponible: #38342a;
+  --ornement: #d98a5f;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='comte']:not([data-mode='clair']) {
+    --parchemin: #1c1a12;
+    --velin: #26231a;
+    --papier: #302c21;
+    --entete: #211e16;
+    --encre: #efe6cc;
+    --sepia: #b9ad8c;
+    --rubrique: #a9cf6e;
+    --rubrique-sombre: #c0dd91;
+    --filet: #48422f;
+    --filet-champ: #82785e;
+    --indisponible: #38342a;
+    --ornement: #d98a5f;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
+}
+
+/* Sang et cendre — noir charbon, rouge sombre, fer (demi-orques, barbares) */
+[data-palette='sang-cendre'] {
+  --parchemin: #e3e0de;
+  --velin: #f1efed;
+  --papier: #faf9f8;
+  --entete: #e9e6e4;
+  --encre: #1c1a1a;
+  --sepia: #52494a;
+  --rubrique: #8c1c1c;
+  --rubrique-sombre: #661212;
+  --filet: #bbb4b2;
+  --filet-champ: #8d8583;
+  --indisponible: #d3cecc;
+  --ornement: #5c5f63;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='sang-cendre'][data-mode='sombre'] {
+  --parchemin: #121011;
+  --velin: #1c1819;
+  --papier: #252021;
+  --entete: #171415;
+  --encre: #e6dfdc;
+  --sepia: #a89c99;
+  --rubrique: #e8665c;
+  --rubrique-sombre: #f08a81;
+  --filet: #3a3133;
+  --filet-champ: #786c6e;
+  --indisponible: #2e2729;
+  --ornement: #8d9196;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='sang-cendre']:not([data-mode='clair']) {
+    --parchemin: #121011;
+    --velin: #1c1819;
+    --papier: #252021;
+    --entete: #171415;
+    --encre: #e6dfdc;
+    --sepia: #a89c99;
+    --rubrique: #e8665c;
+    --rubrique-sombre: #f08a81;
+    --filet: #3a3133;
+    --filet-champ: #786c6e;
+    --indisponible: #2e2729;
+    --ornement: #8d9196;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
+}
+
+/* Arcanes — indigo nuit, violet, argent (mages) */
+[data-palette='arcanes'] {
+  --parchemin: #e5e3f0;
+  --velin: #f3f2f8;
+  --papier: #fcfcfe;
+  --entete: #ebeaf4;
+  --encre: #1e1b2e;
+  --sepia: #4f4a68;
+  --rubrique: #5a3a9e;
+  --rubrique-sombre: #432a7a;
+  --filet: #bcb6d3;
+  --filet-champ: #8c85aa;
+  --indisponible: #d4d1e3;
+  --ornement: #7c8594;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='arcanes'][data-mode='sombre'] {
+  --parchemin: #12111f;
+  --velin: #1b1a2c;
+  --papier: #242338;
+  --entete: #161526;
+  --encre: #e4e1f2;
+  --sepia: #a8a3c4;
+  --rubrique: #b9a0f0;
+  --rubrique-sombre: #ccb8f5;
+  --filet: #353350;
+  --filet-champ: #716e93;
+  --indisponible: #2a2940;
+  --ornement: #c3c9d4;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='arcanes']:not([data-mode='clair']) {
+    --parchemin: #12111f;
+    --velin: #1b1a2c;
+    --papier: #242338;
+    --entete: #161526;
+    --encre: #e4e1f2;
+    --sepia: #a8a3c4;
+    --rubrique: #b9a0f0;
+    --rubrique-sombre: #ccb8f5;
+    --filet: #353350;
+    --filet-champ: #716e93;
+    --indisponible: #2a2940;
+    --ornement: #c3c9d4;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
+}
+
+/* Sanctuaire — ivoire, or, bleu vitrail (prêtres, paladins) */
+[data-palette='sanctuaire'] {
+  --parchemin: #f0ece0;
+  --velin: #fbf9f3;
+  --papier: #fffefb;
+  --entete: #f6f3ea;
+  --encre: #1f2230;
+  --sepia: #50546a;
+  --rubrique: #1f4f8f;
+  --rubrique-sombre: #163a6b;
+  --filet: #cfc6ad;
+  --filet-champ: #98907a;
+  --indisponible: #e0dacb;
+  --ornement: #a8841f;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='sanctuaire'][data-mode='sombre'] {
+  --parchemin: #12151f;
+  --velin: #1a1e2b;
+  --papier: #222738;
+  --entete: #161a26;
+  --encre: #ece7d8;
+  --sepia: #aeb0bf;
+  --rubrique: #85adec;
+  --rubrique-sombre: #a3c2f2;
+  --filet: #343a50;
+  --filet-champ: #6d738b;
+  --indisponible: #282d3d;
+  --ornement: #e0c060;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='sanctuaire']:not([data-mode='clair']) {
+    --parchemin: #12151f;
+    --velin: #1a1e2b;
+    --papier: #222738;
+    --entete: #161a26;
+    --encre: #ece7d8;
+    --sepia: #aeb0bf;
+    --rubrique: #85adec;
+    --rubrique-sombre: #a3c2f2;
+    --filet: #343a50;
+    --filet-champ: #6d738b;
+    --indisponible: #282d3d;
+    --ornement: #e0c060;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
+}
+
+/* Ombre — ardoise, brume, vert poison (voleurs, assassins) */
+[data-palette='ombre'] {
+  --parchemin: #e1e4e5;
+  --velin: #f0f2f2;
+  --papier: #fafbfb;
+  --entete: #e7eaea;
+  --encre: #1a1f22;
+  --sepia: #4a5458;
+  --rubrique: #1f6a50;
+  --rubrique-sombre: #164e3b;
+  --filet: #b6bdc0;
+  --filet-champ: #848e92;
+  --indisponible: #d1d6d8;
+  --ornement: #6a7a80;
+  --mousse: #3d6b35;
+  --mousse-fond: #e6ecdc;
+  --ambre: #8a5c0c;
+  --ambre-fond: #f3e6c8;
+  --sang: #b3261e;
+  --sang-fond: #f4dcd6;
+  color-scheme: light;
+}
+[data-palette='ombre'][data-mode='sombre'] {
+  --parchemin: #111416;
+  --velin: #191d20;
+  --papier: #22272b;
+  --entete: #15191b;
+  --encre: #dde3e4;
+  --sepia: #9aa5a8;
+  --rubrique: #7ed6a0;
+  --rubrique-sombre: #9fe3b9;
+  --filet: #30383c;
+  --filet-champ: #69757b;
+  --indisponible: #262c2f;
+  --ornement: #8a9ba1;
+  --mousse: #8fc27f;
+  --mousse-fond: #1f2d1c;
+  --ambre: #e0b357;
+  --ambre-fond: #382c14;
+  --sang: #f08a7c;
+  --sang-fond: #3d1c18;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-palette='ombre']:not([data-mode='clair']) {
+    --parchemin: #111416;
+    --velin: #191d20;
+    --papier: #22272b;
+    --entete: #15191b;
+    --encre: #dde3e4;
+    --sepia: #9aa5a8;
+    --rubrique: #7ed6a0;
+    --rubrique-sombre: #9fe3b9;
+    --filet: #30383c;
+    --filet-champ: #69757b;
+    --indisponible: #262c2f;
+    --ornement: #8a9ba1;
+    --mousse: #8fc27f;
+    --mousse-fond: #1f2d1c;
+    --ambre: #e0b357;
+    --ambre-fond: #382c14;
+    --sang: #f08a7c;
+    --sang-fond: #3d1c18;
+    color-scheme: dark;
+  }
 }

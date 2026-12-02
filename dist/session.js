@@ -3,6 +3,7 @@
 // - agamites_session : un JWT Ed25519 de 15 minutes, que chaque brique vérifie côté serveur ;
 // - agamites_maintien : un jeton opaque de 30 jours, que seule la Plateforme sait lire.
 // Seule la Plateforme renouvelle le JWT : quand un appel répond 401, on passe par /moi, puis on recommence.
+import { appliquerTheme, lireTheme } from "./theme.js";
 export const API_PLATEFORME = '/api/plateforme/v1';
 /** Le joueur connecté, ou null s'il ne l'est pas. Renouvelle le jeton au passage. */
 export async function moi() {
@@ -11,7 +12,10 @@ export async function moi() {
         return null;
     if (!reponse.ok)
         throw new Error(`La Plateforme ne répond pas (${reponse.status}).`);
-    return (await reponse.json());
+    const joueur = (await reponse.json());
+    if (joueur.theme)
+        appliquerTheme(lireTheme(joueur.theme));
+    return joueur;
 }
 /** Renvoie vers l'écran de connexion de la Plateforme (ou celui du premier mot de passe). */
 export function allerALaConnexion() {

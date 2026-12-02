@@ -4,3 +4,22 @@ export { Cadre, Pied, PORTRAIT, type CadreProps } from './Cadre.tsx';
 export { Carte, Champ, Message, Vide } from './elements.tsx';
 export { MENU, entreeActive, type Brique, type EntreeMenu } from './menu.ts';
 export { API_PLATEFORME, allerALaConnexion, appelAvecSession, deconnecter, moi, type Moi } from './session.ts';
+export {
+  COOKIE_THEME,
+  EVENEMENT_THEME,
+  MODES,
+  PALETTES,
+  SCRIPT_THEME,
+  THEME_PAR_DEFAUT,
+  appliquerTheme,
+  ecrireTheme,
+  enregistrerTheme,
+  estMode,
+  estPalette,
+  lireTheme,
+  modeAffiche,
+  themeDuCookie,
+  type Mode,
+  type Palette,
+  type Theme,
+} from './theme.ts';
