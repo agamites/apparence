@@ -6,6 +6,8 @@ export interface Moi {
     roles: string[];
     doit_changer_mot_de_passe: boolean;
     peut_inviter: boolean;
+    /** Le thème retenu dans le compte, « palette.mode » (depuis la 1.6.0) ; moi() le pose sur la page. */
+    theme?: string;
 }
 /** Le joueur connecté, ou null s'il ne l'est pas. Renouvelle le jeton au passage. */
 export declare function moi(): Promise<Moi | null>;

@@ -46,6 +46,14 @@ Passez `profils={joueur.roles}` au `Cadre` (depuis la 1.3.0) : il sert aux entr�
 
 Les classes CSS (`.bouton`, `.bouton-secondaire`, `.lien-bouton`, `.formulaire`, `.colonnes`, `.pile`…) sont décrites dans [CHARTE.md](https://github.com/agamites/plateforme/blob/main/CHARTE.md) (dépôt `plateforme`).
 
+## Les thèmes (depuis la 1.6.0)
+
+Huit palettes d'ambiance (Parchemin, Sylve, Forge et roche, Comté, Sang et cendre, Arcanes, Sanctuaire, Ombre), chacune en clair et en sombre ; « Comme l'appareil » par défaut. Elles redonnent seulement des valeurs aux variables de la charte : **n'écrivez aucune couleur en dur**, passez toujours par une variable (`--parchemin`, `--encre`, `--rubrique`…), et tout écran suit le thème.
+
+- **Le choix est gardé dans le compte** (Plateforme, `PUT /api/plateforme/v1/moi/theme`) et recopié dans le cookie `agamites_theme` (`palette.mode`, lisible par les deux briques). `moi()` pose le thème du compte sur la page ; la bascule ☾/☀ du `Cadre` le change et l'enregistre ; « Mon compte » offre le choix complet.
+- **Pour éviter un éclair clair** au chargement, mettez `SCRIPT_THEME` dans un `<script>` du `<head>` de votre page : il pose `data-palette` et `data-mode` sur `<html>` d'après le cookie, avant le premier affichage.
+- Une zone qui doit rester sombre quel que soit le thème (une carte, une visionneuse) garde ses propres couleurs fixes.
+
 ## Les réglages communs du code
 
 Les consignes communes (`contrats/CONSIGNES.md`, section 3) demandent les mêmes outils dans les deux briques. Leurs réglages vivent ici :

@@ -43,3 +43,26 @@ test('« Mondes et PNJ » et « Campagnes » pour tous', () => {
   assert.match(rendre({}), /href="\/mondes"/);
   assert.match(rendre({}), /href="\/campagnes"/);
 });
+
+test('le thème se lit et s’écrit « palette.mode », et un cookie abîmé retombe sur le défaut', async () => {
+  const { lireTheme, ecrireTheme, SCRIPT_THEME } = await import('../dist/index.js');
+  assert.deepEqual(lireTheme('sylve.sombre'), { palette: 'sylve', mode: 'sombre' });
+  assert.deepEqual(lireTheme('inconnue.noir'), { palette: 'parchemin', mode: 'auto' });
+  assert.deepEqual(lireTheme(undefined), { palette: 'parchemin', mode: 'auto' });
+  assert.equal(ecrireTheme({ palette: 'sang-cendre', mode: 'clair' }), 'sang-cendre.clair');
+  assert.match(SCRIPT_THEME, /agamites_theme/);
+});
+
+test('le cadre porte la bascule clair/sombre', () => {
+  assert.match(rendre({}), /class="bascule-mode"/);
+});
+
+test('chaque palette a ses valeurs en clair et en sombre dans la charte', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { PALETTES } = await import('../dist/index.js');
+  const css = readFileSync(new URL('../dist/charte.css', import.meta.url), 'utf8');
+  for (const p of PALETTES) {
+    assert.match(css, new RegExp(`\\[data-palette='${p.id}'\\] \\{`));
+    assert.match(css, new RegExp(`\\[data-palette='${p.id}'\\]\\[data-mode='sombre'\\]`));
+  }
+});

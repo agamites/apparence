@@ -1,6 +1,7 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { type Brique, type EntreeMenu, MENU, entreeActive } from './menu.ts';
 import { deconnecter } from './session.ts';
+import { enregistrerTheme, modeAffiche, themeDuCookie } from './theme.ts';
 
 /** Le portrait de Lovecraft : la Plateforme le sert à la racine du site, pour les deux briques. */
 export const PORTRAIT = '/lovecraft.jpg';
@@ -30,6 +31,13 @@ export function Cadre(p: CadreProps) {
   const menu = p.menu ?? MENU;
   const chemin = p.chemin ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
   const active = entreeActive(chemin, menu);
+  const [theme, setTheme] = useState(themeDuCookie);
+  const sombre = modeAffiche(theme) === 'sombre';
+  const basculer = () => {
+    const t = { ...theme, mode: sombre ? ('clair' as const) : ('sombre' as const) };
+    setTheme(t);
+    void enregistrerTheme(t);
+  };
 
   const suivre = (cible: string, brique: Brique) => (e: MouseEvent<HTMLAnchorElement>) => {
     if (!p.naviguer || brique !== p.brique || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -66,6 +74,15 @@ export function Cadre(p: CadreProps) {
             )}
         </nav>
         <div className="compte">
+          <button
+            type="button"
+            className="bascule-mode"
+            onClick={basculer}
+            title={sombre ? 'Passer en clair' : 'Passer en sombre'}
+            aria-label={sombre ? 'Passer en clair' : 'Passer en sombre'}
+          >
+            {sombre ? '☀' : '☾'}
+          </button>
           <a
             className="compte-lien"
             href="/compte"

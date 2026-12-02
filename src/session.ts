@@ -4,6 +4,8 @@
 // - agamites_maintien : un jeton opaque de 30 jours, que seule la Plateforme sait lire.
 // Seule la Plateforme renouvelle le JWT : quand un appel répond 401, on passe par /moi, puis on recommence.
 
+import { appliquerTheme, lireTheme } from './theme.ts';
+
 export const API_PLATEFORME = '/api/plateforme/v1';
 
 export interface Moi {
@@ -13,6 +15,8 @@ export interface Moi {
   roles: string[];
   doit_changer_mot_de_passe: boolean;
   peut_inviter: boolean;
+  /** Le thème retenu dans le compte, « palette.mode » (depuis la 1.6.0) ; moi() le pose sur la page. */
+  theme?: string;
 }
 
 /** Le joueur connecté, ou null s'il ne l'est pas. Renouvelle le jeton au passage. */
@@ -20,7 +24,9 @@ export async function moi(): Promise<Moi | null> {
   const reponse = await fetch(`${API_PLATEFORME}/moi`, { credentials: 'same-origin' });
   if (reponse.status === 401) return null;
   if (!reponse.ok) throw new Error(`La Plateforme ne répond pas (${reponse.status}).`);
-  return (await reponse.json()) as Moi;
+  const joueur = (await reponse.json()) as Moi;
+  if (joueur.theme) appliquerTheme(lireTheme(joueur.theme));
+  return joueur;
 }
 
 /** Renvoie vers l'écran de connexion de la Plateforme (ou celui du premier mot de passe). */

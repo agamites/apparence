@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { type Brique, type EntreeMenu } from './menu.ts';
 /** Le portrait de Lovecraft : la Plateforme le sert à la racine du site, pour les deux briques. */
 export declare const PORTRAIT = "/lovecraft.jpg";
