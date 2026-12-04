@@ -1,7 +1,40 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { type Brique, type EntreeMenu, MENU, entreeActive } from './menu.ts';
-import { deconnecter } from './session.ts';
+import { API_PLATEFORME, deconnecter } from './session.ts';
 import { EVENEMENT_THEME, enregistrerTheme, modeAffiche, themeDuCookie, type Theme } from './theme.ts';
+
+/** La version en ligne d'une brique, telle que la Plateforme la donne (`GET /api/plateforme/v1/versions`). */
+export interface VersionBrique {
+  /** Court, pour l'en-tête : « #110 », ou la date du dernier changement (« 3 déc. »). */
+  court: string;
+  /** Pour le survol : la version complète et l'heure de sa mise en ligne. */
+  long: string;
+}
+export interface Versions {
+  plateforme: VersionBrique | null;
+  regles: VersionBrique | null;
+}
+
+/** Ce que l'en-tête écrit sous « Agamites », et son survol ; rien tant qu'aucune brique n'a de version notée. */
+export function texteVersions(v: Versions | null): { court: string; long: string } | null {
+  const lignes: [string, VersionBrique][] = [];
+  if (v?.plateforme) lignes.push(['Plateforme', v.plateforme]);
+  if (v?.regles) lignes.push(['Règles', v.regles]);
+  if (!lignes.length) return null;
+  return {
+    court: lignes.map(([nom, x]) => `${nom} ${x.court}`).join(' · '),
+    long: lignes.map(([nom, x]) => `${nom} : ${x.long}`).join('\n'),
+  };
+}
+
+// Lue une fois par page : elle ne change qu'à une mise en ligne, qui demande de toute façon de recharger.
+let versionsLues: Promise<Versions | null> | null = null;
+function lireVersions() {
+  versionsLues ??= fetch(`${API_PLATEFORME}/versions`, { credentials: 'same-origin' })
+    .then((r) => (r.ok ? (r.json() as Promise<Versions>) : null))
+    .catch(() => null);
+  return versionsLues;
+}
 
 /** Le portrait de Lovecraft : la Plateforme le sert à la racine du site, pour les deux briques. */
 export const PORTRAIT = '/lovecraft.jpg';
@@ -23,6 +56,8 @@ export interface CadreProps {
   surDeconnexion?: () => void;
   /** Pour tester une entrée du menu avant de publier une version du paquet. */
   menu?: readonly EntreeMenu[];
+  /** Les versions en ligne ; par défaut, le Cadre les demande lui-même à la Plateforme (depuis la 1.7.0). */
+  versions?: Versions | null;
   children: ReactNode;
 }
 
@@ -32,6 +67,17 @@ export function Cadre(p: CadreProps) {
   const chemin = p.chemin ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
   const active = entreeActive(chemin, menu);
   const [theme, setTheme] = useState(themeDuCookie);
+  const [versionsLuesIci, setVersions] = useState<Versions | null>(null);
+  const donnees = p.versions !== undefined ? p.versions : versionsLuesIci;
+  useEffect(() => {
+    if (p.versions !== undefined) return;
+    let actif = true;
+    void lireVersions().then((v) => actif && setVersions(v));
+    return () => {
+      actif = false;
+    };
+  }, [p.versions]);
+  const versions = texteVersions(donnees);
   useEffect(() => {
     const suivre = (e: Event) => setTheme((e as CustomEvent<Theme>).detail);
     addEventListener(EVENEMENT_THEME, suivre);
@@ -55,7 +101,14 @@ export function Cadre(p: CadreProps) {
       <header className="entete">
         <a className="marque" href="/" onClick={suivre('/', 'plateforme')}>
           <img className="portrait" src={PORTRAIT} alt="" width={32} height={39} />
-          <span>Agamites</span>
+          <span className="marque-texte">
+            <span>Agamites</span>
+            {versions && (
+              <small className="marque-version" title={versions.long}>
+                {versions.court}
+              </small>
+            )}
+          </span>
         </a>
         <nav className="menu" aria-label="Menu principal">
           {menu

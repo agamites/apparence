@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Cadre, MENU, entreeActive } from '../dist/index.js';
+import { Cadre, MENU, entreeActive, texteVersions } from '../dist/index.js';
 
 const rendre = (props: Record<string, unknown>) =>
   renderToStaticMarkup(createElement(Cadre, { brique: 'regles', nom: 'albert', ...props } as never, 'contenu'));
@@ -65,4 +65,18 @@ test('chaque palette a ses valeurs en clair et en sombre dans la charte', async 
     assert.match(css, new RegExp(`\\[data-palette='${p.id}'\\] \\{`));
     assert.match(css, new RegExp(`\\[data-palette='${p.id}'\\]\\[data-mode='sombre'\\]`));
   }
+});
+
+test('la version en ligne sous « Agamites » (1.7.0) : celle de chaque brique qui en a une', () => {
+  const plateforme = { court: '#110', long: 'PR #110 (e6c5ada), en ligne depuis le 4 déc. à 15:58' };
+  const html = rendre({ versions: { plateforme, regles: null } });
+  assert.match(
+    html,
+    /<small class="marque-version" title="Plateforme : PR #110 \(e6c5ada\), en ligne depuis le 4 déc. à 15:58">Plateforme #110<\/small>/,
+  );
+  assert.equal(
+    texteVersions({ plateforme, regles: { court: '3 déc.', long: '85579cc, du 3 déc.' } })?.court,
+    'Plateforme #110 · Règles 3 déc.',
+  );
+  assert.doesNotMatch(rendre({ versions: null }), /marque-version/);
 });

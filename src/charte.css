@@ -109,6 +109,20 @@ p {
   font-size: 28px;
   letter-spacing: 0.06em;
 }
+.marque-texte {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+/* 1.7.0 : la version en ligne de chaque brique, en petit sous « Agamites ». */
+.marque .marque-version {
+  font-family: var(--police-texte);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--sepia);
+  white-space: nowrap;
+}
 .menu {
   display: flex;
   flex-wrap: wrap;

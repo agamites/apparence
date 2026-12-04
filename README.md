@@ -46,6 +46,10 @@ Passez `profils={joueur.roles}` au `Cadre` (depuis la 1.3.0) : il sert aux entr�
 
 Les classes CSS (`.bouton`, `.bouton-secondaire`, `.lien-bouton`, `.formulaire`, `.colonnes`, `.pile`…) sont décrites dans [CHARTE.md](https://github.com/agamites/plateforme/blob/main/CHARTE.md) (dépôt `plateforme`).
 
+## La version en ligne (depuis la 1.7.0)
+
+Sous « Agamites », l'en-tête écrit en petit la version en ligne de chaque brique (« Plateforme #110 · Règles 3 déc. ») ; au survol, la version complète et l'heure de sa mise en ligne. Le `Cadre` la demande lui-même à la Plateforme (`GET /api/plateforme/v1/versions`) : **rien à faire dans une brique**. C'est le script de mise en ligne du serveur (`deployer.sh`, dépôt `deploiement`) qui la note à chaque mise en ligne : le numéro de la PR quand le dernier changement en vient, sinon la date du dernier changement. Une brique pas encore mise en ligne par ce script n'apparaît pas.
+
 ## Les thèmes (depuis la 1.6.0)
 
 Huit palettes d'ambiance (Parchemin, Sylve, Forge et roche, Comté, Sang et cendre, Arcanes, Sanctuaire, Ombre), chacune en clair et en sombre ; « Comme l'appareil » par défaut. Elles redonnent seulement des valeurs aux variables de la charte : **n'écrivez aucune couleur en dur**, passez toujours par une variable (`--parchemin`, `--encre`, `--rubrique`…), et tout écran suit le thème.
