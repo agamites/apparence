@@ -21,10 +21,10 @@ export interface EntreeMenu {
 
 export const MENU: readonly EntreeMenu[] = [
   { cle: 'accueil', texte: 'Accueil', chemin: '/', brique: 'plateforme', disponible: true },
-  { cle: 'personnages', texte: 'Personnages', chemin: '/regles/personnages', brique: 'regles', disponible: false },
+  { cle: 'personnages', texte: 'Personnages', chemin: '/regles/personnages', brique: 'regles', disponible: true },
   { cle: 'magie', texte: 'Magie', chemin: '/regles/magie', brique: 'regles', disponible: false },
-  { cle: 'objets', texte: 'Objets', chemin: '/regles/objets', brique: 'regles', disponible: false },
-  { cle: 'bestiaire', texte: 'Bestiaire', chemin: '/regles/bestiaire', brique: 'regles', disponible: false },
+  { cle: 'objets', texte: 'Objets', chemin: '/regles/objets', brique: 'regles', disponible: true },
+  { cle: 'bestiaire', texte: 'Bestiaire', chemin: '/regles/bestiaire', brique: 'regles', disponible: true },
   { cle: 'mondes', texte: 'Mondes et PNJ', chemin: '/mondes', brique: 'plateforme', disponible: true },
   { cle: 'campagnes', texte: 'Campagnes', chemin: '/campagnes', brique: 'plateforme', disponible: true },
   {
