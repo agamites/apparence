@@ -3,6 +3,13 @@
 // un lien dans sa propre brique peut naviguer sans rechargement (voir Cadre, propriété `naviguer`).
 // Une entrée pas encore construite reste visible, grisée, avec l'infobulle « Bientôt » :
 // quand un écran arrive, on passe `disponible` à true et on publie une nouvelle version du paquet.
+/** L'entrée est-elle pour ce compte, d'après ses profils ? */
+export function pourProfils(e, profils = []) {
+    if (!e.reservee_profil)
+        return true;
+    const voulus = typeof e.reservee_profil === 'string' ? [e.reservee_profil] : e.reservee_profil;
+    return voulus.some((x) => profils.includes(x));
+}
 export const MENU = [
     { cle: 'accueil', texte: 'Accueil', chemin: '/', brique: 'plateforme', disponible: true },
     { cle: 'personnages', texte: 'Personnages', chemin: '/regles/personnages', brique: 'regles', disponible: true },
@@ -18,6 +25,14 @@ export const MENU = [
         brique: 'plateforme',
         disponible: true,
         reservee_inviteurs: true,
+    },
+    {
+        cle: 'atelier',
+        texte: 'Atelier',
+        chemin: '/regles/atelier',
+        brique: 'regles',
+        disponible: true,
+        reservee_profil: ['admin', 'correcteur'],
     },
 ];
 /** L'entrée qui correspond à un chemin de page (la plus longue qui en est le début). */

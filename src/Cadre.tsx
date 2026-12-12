@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
-import { type Brique, type EntreeMenu, MENU, entreeActive } from './menu.ts';
+import { type Brique, type EntreeMenu, MENU, entreeActive, pourProfils } from './menu.ts';
 import { API_PLATEFORME, deconnecter } from './session.ts';
 import { EVENEMENT_THEME, enregistrerTheme, modeAffiche, themeDuCookie, type Theme } from './theme.ts';
 
@@ -113,7 +113,7 @@ export function Cadre(p: CadreProps) {
         <nav className="menu" aria-label="Menu principal">
           {menu
             .filter((e) => !e.reservee_inviteurs || p.peutInviter)
-            .filter((e) => !e.reservee_profil || (p.profils ?? []).includes(e.reservee_profil))
+            .filter((e) => pourProfils(e, p.profils))
             .map((e) =>
               e.disponible ? (
                 <a
