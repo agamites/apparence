@@ -95,6 +95,11 @@ p {
   padding: 16px max(16px, 3vw);
   background: var(--entete);
   border-bottom: 2px solid var(--encre);
+  /* Le menu reste en place quand on fait défiler la page, dans les deux briques ; la page passe dessous et le trait
+     noir sert de frontière (depuis la 1.9.0 ; la Plateforme le faisait seule depuis la Table, lot 2). */
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 .marque {
   display: flex;
