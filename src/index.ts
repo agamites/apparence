@@ -2,7 +2,7 @@
 // La feuille de style s'importe à part : import '@agamites/apparence/charte.css';
 export { Cadre, Pied, PORTRAIT, texteVersions, type CadreProps, type VersionBrique, type Versions } from './Cadre.tsx';
 export { Carte, Champ, Message, Vide } from './elements.tsx';
-export { MENU, entreeActive, type Brique, type EntreeMenu } from './menu.ts';
+export { MENU, entreeActive, pourProfils, type Brique, type EntreeMenu, type Profil } from './menu.ts';
 export { API_PLATEFORME, allerALaConnexion, appelAvecSession, deconnecter, moi, type Moi } from './session.ts';
 export {
   COOKIE_THEME,

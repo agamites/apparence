@@ -15,8 +15,18 @@ export interface EntreeMenu {
   disponible: boolean;
   /** Entrée montrée seulement à ceux qui peuvent inviter (MJ et administrateurs). */
   reservee_inviteurs?: boolean;
-  /** Entrée montrée seulement aux comptes qui ont ce profil. */
-  reservee_profil?: 'mj' | 'admin';
+  /** Entrée montrée seulement aux comptes qui ont ce profil, ou l'un de ces profils. */
+  reservee_profil?: Profil | readonly Profil[];
+}
+
+/** Les profils d'un compte, en plus de « joueur » (contrat, section 5.4). `correcteur` depuis la 1.10.0 (v0.10). */
+export type Profil = 'mj' | 'admin' | 'correcteur';
+
+/** L'entrée est-elle pour ce compte, d'après ses profils ? */
+export function pourProfils(e: EntreeMenu, profils: readonly string[] = []): boolean {
+  if (!e.reservee_profil) return true;
+  const voulus: readonly string[] = typeof e.reservee_profil === 'string' ? [e.reservee_profil] : e.reservee_profil;
+  return voulus.some((x) => profils.includes(x));
 }
 
 export const MENU: readonly EntreeMenu[] = [
@@ -34,6 +44,14 @@ export const MENU: readonly EntreeMenu[] = [
     brique: 'plateforme',
     disponible: true,
     reservee_inviteurs: true,
+  },
+  {
+    cle: 'atelier',
+    texte: 'Atelier',
+    chemin: '/regles/atelier',
+    brique: 'regles',
+    disponible: true,
+    reservee_profil: ['admin', 'correcteur'],
   },
 ];
 

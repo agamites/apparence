@@ -19,6 +19,13 @@ test('« Joueurs » seulement pour ceux qui peuvent inviter', () => {
   assert.match(rendre({ peutInviter: true }), /href="\/joueurs"/);
 });
 
+test('« Atelier » seulement pour les admins et les correcteurs (1.10.0)', () => {
+  assert.doesNotMatch(rendre({ profils: [] }), /Atelier/);
+  assert.doesNotMatch(rendre({ profils: ['mj'] }), /Atelier/);
+  assert.match(rendre({ profils: ['admin'] }), /href="\/regles\/atelier"/);
+  assert.match(rendre({ profils: ['correcteur'] }), /href="\/regles\/atelier"/);
+});
+
 test('une entrée pas encore construite est grisée, sans lien', () => {
   const html = rendre({ chemin: '/' });
   assert.match(html, /<span class="bientot" title="Bientôt">Magie<\/span>/);
