@@ -13,3 +13,4 @@ export { FilAriane, type EtapeAriane } from './composants/FilAriane.tsx';
 export { EntetePage, BoutonAide } from './composants/EntetePage.tsx';
 export { Repliable } from './composants/Repliable.tsx';
 export { normaliser, correspond, filtrerOptions, chercherDans, decouper } from './composants/recherche.ts';
+export { Presents, usePresents, teinteDe, type Present, type PresentsProps } from './composants/Presents.tsx';
