@@ -43,8 +43,16 @@ Passez `profils={joueur.roles}` au `Cadre` (depuis la 1.3.0) : il sert aux entr�
 | `appelAvecSession()` | `fetch` qui, sur un 401, renouvelle le jeton auprès de la Plateforme et recommence une fois |
 | `deconnecter()` | ferme la session sur tout le site |
 | `MENU` | le menu commun, avec la brique propriétaire de chaque entrée |
+| `EntetePage`, `BoutonAide` | (1.11.0) titre, « ? » juste après, bouton principal poussé à droite ; le « ? » rond de 30 px |
+| `FilAriane` | (1.11.0) « Accueil › … › page affichée », en tête de chaque écran ; `naviguer` comme pour le `Cadre` |
+| `Onglets` | (1.11.0) une seule sorte d'onglets : petites capitales soulignées de rouge, compteur facultatif, variante `secondaire` |
+| `ChampFiltre` | (1.11.0) filtrer une liste : loupe, « × » pour vider, nombre de résultats |
+| `RechercheChoix` | (1.11.0) remplace un `<select>` de plus d'une quinzaine de choix : on tape, la liste se filtre |
+| `Pagination` | (1.11.0) numéros, page courante, « aller à » |
+| `Fenetre`, `Confirmer` | (1.11.0) fenêtre par-dessus la page (Échap, croix, fond) ; `Confirmer` remplace `confirm()` du navigateur, bouton rouge par défaut |
+| `Repliable` | (1.11.0) une partie qu'on replie : un seul marqueur pour tout le site (▸ rouge qui pivote), `bloc` pour un encadré, `resume` visible replié |
 
-Les classes CSS (`.bouton`, `.bouton-secondaire`, `.lien-bouton`, `.formulaire`, `.colonnes`, `.pile`…) sont décrites dans [CHARTE.md](https://github.com/agamites/plateforme/blob/main/CHARTE.md) (dépôt `plateforme`).
+Les classes CSS (`.bouton`, `.bouton-secondaire`, `.bouton-petit` et `.bouton-danger` depuis la 1.11.0, `.champ-nombre` et `.champ-petit` pour les petits champs, `.lien-bouton`, `.formulaire`, `.colonnes`, `.pile`…) sont décrites dans [CHARTE.md](https://github.com/agamites/plateforme/blob/main/CHARTE.md) (dépôt `plateforme`).
 
 ## La version en ligne (depuis la 1.7.0)
 
@@ -91,3 +99,9 @@ git add -A && git commit -m "…" && git push
 ```
 
 Le dossier `dist/` est versionné : c'est lui qu'installent les deux briques. Chaque brique passe ensuite à la nouvelle version en changeant le numéro de commit dans son `package.json`.
+
+## Les composants communs (depuis la 1.11.0)
+
+Décision d'Emmanuel du 13 décembre 2026 : les deux briques se ressemblent en reprenant **les composants des écrans de la brique Règles**, plus aboutis, désormais ici. Leurs classes CSS gardent les noms qu'elles avaient chez Règles (`.fenetre`, `.onglet`, `.cf`, `.rc`, `.pg`, `.ariane`, `.aide-q`, `.entete-page`) : une brique qui les définit encore chez elle ne change pas d'aspect, et peut retirer sa copie quand elle importe ceux d'ici. Le tiroir d'aide reste propre à chaque brique (chacune lit son mode d'emploi) : seul le bouton « ? » est commun.
+
+Règles d'usage : un seul `h1` par page, dans `EntetePage` ; un `FilAriane` au-dessus ; jamais `confirm()` (prendre `Confirmer`) ; une liste de plus d'une quinzaine de choix passe par `RechercheChoix` ; une partie repliable passe par `Repliable` ; les suppressions par `.bouton-danger` ; arrondis de 3 px pour les boutons et les champs, 4 px pour les encadrés, en pastille (`999px`) seulement pour les filtres. « Magie » reste grisée dans le menu : Albert l'ouvrira quand l'écran sera prêt.
