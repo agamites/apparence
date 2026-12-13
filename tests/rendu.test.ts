@@ -27,16 +27,18 @@ test('« Atelier » seulement pour les admins et les correcteurs (1.10.0)', () =
 });
 
 test('une entrée pas encore construite est grisée, sans lien', () => {
-  const html = rendre({ chemin: '/' });
+  // Toutes les entrées du menu sont ouvertes depuis la 1.12.0 : on en ferme une pour l'essai.
+  const menu = MENU.map((e) => (e.cle === 'magie' ? { ...e, disponible: false } : e));
+  const html = rendre({ menu, chemin: '/' });
   assert.match(html, /<span class="bientot" title="Bientôt">Magie<\/span>/);
   // Ouvertes depuis la 1.8.0 (brique Règles en ligne le 12/12/2026).
   assert.match(html, /<a href="\/regles\/bestiaire">Bestiaire<\/a>/);
   assert.match(html, /<a href="\/" aria-current="page">Accueil<\/a>/);
 });
 
-test('une entrée rendue disponible devient un lien, souligné sur sa page', () => {
-  const menu = MENU.map((e) => (e.cle === 'magie' ? { ...e, disponible: true } : e));
-  const html = rendre({ menu, chemin: '/regles/magie' });
+test('« Magie » est ouverte (1.12.0) : un lien, souligné sur sa page, et plus rien de grisé', () => {
+  const html = rendre({ chemin: '/regles/magie' });
+  assert.doesNotMatch(html, /Bientôt/);
   assert.match(html, /<a href="\/regles\/magie" aria-current="page">Magie<\/a>/);
   assert.match(html, />A<\/span><span>albert<\/span>/);
 });
