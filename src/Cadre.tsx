@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { type Brique, type EntreeMenu, MENU, entreeActive, pourProfils } from './menu.ts';
 import { API_PLATEFORME, deconnecter } from './session.ts';
+import { Presents } from './composants/Presents.tsx';
 import { EVENEMENT_THEME, enregistrerTheme, modeAffiche, themeDuCookie, type Theme } from './theme.ts';
 
 /** La version en ligne d'une brique, telle que la Plateforme la donne (`GET /api/plateforme/v1/versions`). */
@@ -58,6 +59,13 @@ export interface CadreProps {
   menu?: readonly EntreeMenu[];
   /** Les versions en ligne ; par défaut, le Cadre les demande lui-même à la Plateforme (depuis la 1.7.0). */
   versions?: Versions | null;
+  /** L'identifiant du joueur connecté (champ `id` de /moi ou `sub` du jeton) : il ne se voit pas parmi les présents. */
+  id?: string;
+  /**
+   * Qui est en ligne (1.12.0) : le Cadre signale la présence du joueur à la Plateforme et montre les autres en jetons
+   * aux initiales. `false` l'éteint (une page de connexion, un test).
+   */
+  presence?: boolean;
   children: ReactNode;
 }
 
@@ -132,6 +140,7 @@ export function Cadre(p: CadreProps) {
             )}
         </nav>
         <div className="compte">
+          {p.presence !== false && <Presents {...(p.id ? { moi: p.id } : {})} nom={p.nom} />}
           <button
             type="button"
             className="bascule-mode"

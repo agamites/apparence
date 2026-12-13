@@ -51,6 +51,7 @@ Passez `profils={joueur.roles}` au `Cadre` (depuis la 1.3.0) : il sert aux entr�
 | `Pagination` | (1.11.0) numéros, page courante, « aller à » |
 | `Fenetre`, `Confirmer` | (1.11.0) fenêtre par-dessus la page (Échap, croix, fond) ; `Confirmer` remplace `confirm()` du navigateur, bouton rouge par défaut |
 | `Repliable` | (1.11.0) une partie qu'on replie : un seul marqueur pour tout le site (▸ rouge qui pivote), `bloc` pour un encadré, `resume` visible replié |
+| `Presents` | (1.12.0) qui est en ligne : jetons ronds aux initiales des autres joueurs ; le `Cadre` les montre de lui-même dans l'en-tête (passer `id` pour ne pas s'y voir, `presence={false}` pour l'éteindre) ; il signale la présence à la Plateforme toutes les 30 secondes (`POST /api/plateforme/v1/presence`) |
 
 Les classes CSS (`.bouton`, `.bouton-secondaire`, `.bouton-petit` et `.bouton-danger` depuis la 1.11.0, `.champ-nombre` et `.champ-petit` pour les petits champs, `.lien-bouton`, `.formulaire`, `.colonnes`, `.pile`…) sont décrites dans [CHARTE.md](https://github.com/agamites/plateforme/blob/main/CHARTE.md) (dépôt `plateforme`).
 

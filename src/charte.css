@@ -1526,3 +1526,23 @@ p {
 .repliable-bloc > .repliable-corps {
   padding: 0 18px 16px;
 }
+
+/* --- Qui est en ligne (1.12.0) : des jetons aux initiales ---------------------------------------------------- */
+.presents {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.present {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  color: #fff;
+  font: 600 11px/1 var(--police-titre);
+  letter-spacing: 0.02em;
+  cursor: default;
+}

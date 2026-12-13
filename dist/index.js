@@ -16,3 +16,4 @@ export { FilAriane } from "./composants/FilAriane.js";
 export { EntetePage, BoutonAide } from "./composants/EntetePage.js";
 export { Repliable } from "./composants/Repliable.js";
 export { normaliser, correspond, filtrerOptions, chercherDans, decouper } from "./composants/recherche.js";
+export { Presents, usePresents, teinteDe } from "./composants/Presents.js";

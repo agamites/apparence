@@ -89,3 +89,18 @@ test('la version en ligne sous « Agamites » (1.7.0) : celle de chaque brique q
   );
   assert.doesNotMatch(rendre({ versions: null }), /marque-version/);
 });
+
+test('qui est en ligne (1.12.0) : les autres en jetons aux initiales, pas soi-même ; rien s’il n’y a personne', async () => {
+  const { Presents } = await import('../dist/index.js');
+  const liste = [
+    { id: 'a', prenom: 'Albert', initiales: 'Al' },
+    { id: 'e', prenom: 'Emmanuel', initiales: 'Em' },
+  ];
+  const html = renderToStaticMarkup(createElement(Presents, { moi: 'e', liste }));
+  assert.match(html, /aria-label="En ligne : Albert"/);
+  assert.match(html, />Al</);
+  assert.doesNotMatch(html, />Em</);
+  assert.equal(renderToStaticMarkup(createElement(Presents, { moi: 'e', liste: [liste[1]!] })), '');
+  // Le Cadre les porte dans l'en-tête, sauf si on l'éteint (côté serveur, rien n'est encore lu : pas de jeton).
+  assert.doesNotMatch(rendre({ presence: false }), /class="presents"/);
+});
