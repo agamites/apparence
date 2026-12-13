@@ -23,3 +23,14 @@ export {
   type Palette,
   type Theme,
 } from './theme.ts';
+// 1.11.0 : les composants communs, repris des écrans de la brique Règles (et du « ? » commun aux deux briques).
+export { Fenetre, type FenetreProps } from './composants/Fenetre.tsx';
+export { Confirmer, type ConfirmerProps } from './composants/Confirmer.tsx';
+export { Onglets, type Onglet, type OngletsProps } from './composants/Onglets.tsx';
+export { ChampFiltre, type ChampFiltreProps } from './composants/ChampFiltre.tsx';
+export { RechercheChoix, Surligne, LigneResultat, type RechercheChoixProps } from './composants/RechercheChoix.tsx';
+export { Pagination, numerosPages, decouperPage, type PaginationProps } from './composants/Pagination.tsx';
+export { FilAriane, type EtapeAriane } from './composants/FilAriane.tsx';
+export { EntetePage, BoutonAide } from './composants/EntetePage.tsx';
+export { Repliable } from './composants/Repliable.tsx';
+export { normaliser, correspond, filtrerOptions, chercherDans, decouper } from './composants/recherche.ts';
