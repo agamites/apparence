@@ -13,7 +13,7 @@ export function pourProfils(e, profils = []) {
 export const MENU = [
     { cle: 'accueil', texte: 'Accueil', chemin: '/', brique: 'plateforme', disponible: true },
     { cle: 'personnages', texte: 'Personnages', chemin: '/regles/personnages', brique: 'regles', disponible: true },
-    { cle: 'magie', texte: 'Magie', chemin: '/regles/magie', brique: 'regles', disponible: false },
+    { cle: 'magie', texte: 'Magie', chemin: '/regles/magie', brique: 'regles', disponible: true },
     { cle: 'objets', texte: 'Objets', chemin: '/regles/objets', brique: 'regles', disponible: true },
     { cle: 'bestiaire', texte: 'Bestiaire', chemin: '/regles/bestiaire', brique: 'regles', disponible: true },
     { cle: 'mondes', texte: 'Mondes et PNJ', chemin: '/mondes', brique: 'plateforme', disponible: true },
