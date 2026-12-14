@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { type Brique, type EntreeMenu, MENU, entreeActive, pourProfils } from './menu.ts';
 import { API_PLATEFORME, deconnecter } from './session.ts';
 import { Presents } from './composants/Presents.tsx';
@@ -91,6 +91,26 @@ export function Cadre(p: CadreProps) {
     addEventListener(EVENEMENT_THEME, suivre);
     return () => removeEventListener(EVENEMENT_THEME, suivre);
   }, []);
+  // La hauteur du bandeau, publiée dans --hauteur-entete (sur :root) : les panneaux collés en haut de l'écran s'y
+  // calent (top: var(--hauteur-entete)) au lieu de passer sous le bandeau. Elle suit le bandeau s'il passe sur deux
+  // lignes (écran étroit, jetons de présence).
+  const bandeau = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const b = bandeau.current;
+    if (!b || typeof ResizeObserver === 'undefined') return;
+    const publier = () =>
+      document.documentElement.style.setProperty(
+        '--hauteur-entete',
+        `${Math.ceil(b.getBoundingClientRect().height)}px`,
+      );
+    publier();
+    const o = new ResizeObserver(publier);
+    o.observe(b);
+    return () => {
+      o.disconnect();
+      document.documentElement.style.removeProperty('--hauteur-entete');
+    };
+  }, []);
   const sombre = modeAffiche(theme) === 'sombre';
   const basculer = () => {
     const t = { ...theme, mode: sombre ? ('clair' as const) : ('sombre' as const) };
@@ -106,7 +126,7 @@ export function Cadre(p: CadreProps) {
 
   return (
     <>
-      <header className="entete">
+      <header className="entete" ref={bandeau}>
         <a className="marque" href="/" onClick={suivre('/', 'plateforme')}>
           <img className="portrait" src={PORTRAIT} alt="" width={32} height={39} />
           <span className="marque-texte">

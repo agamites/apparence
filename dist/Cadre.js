@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MENU, entreeActive, pourProfils } from "./menu.js";
 import { API_PLATEFORME, deconnecter } from "./session.js";
 import { Presents } from "./composants/Presents.js";
@@ -51,6 +51,23 @@ export function Cadre(p) {
         addEventListener(EVENEMENT_THEME, suivre);
         return () => removeEventListener(EVENEMENT_THEME, suivre);
     }, []);
+    // La hauteur du bandeau, publiée dans --hauteur-entete (sur :root) : les panneaux collés en haut de l'écran s'y
+    // calent (top: var(--hauteur-entete)) au lieu de passer sous le bandeau. Elle suit le bandeau s'il passe sur deux
+    // lignes (écran étroit, jetons de présence).
+    const bandeau = useRef(null);
+    useEffect(() => {
+        const b = bandeau.current;
+        if (!b || typeof ResizeObserver === 'undefined')
+            return;
+        const publier = () => document.documentElement.style.setProperty('--hauteur-entete', `${Math.ceil(b.getBoundingClientRect().height)}px`);
+        publier();
+        const o = new ResizeObserver(publier);
+        o.observe(b);
+        return () => {
+            o.disconnect();
+            document.documentElement.style.removeProperty('--hauteur-entete');
+        };
+    }, []);
     const sombre = modeAffiche(theme) === 'sombre';
     const basculer = () => {
         const t = { ...theme, mode: sombre ? 'clair' : 'sombre' };
@@ -63,7 +80,7 @@ export function Cadre(p) {
         e.preventDefault();
         p.naviguer(cible);
     };
-    return (_jsxs(_Fragment, { children: [_jsxs("header", { className: "entete", children: [_jsxs("a", { className: "marque", href: "/", onClick: suivre('/', 'plateforme'), children: [_jsx("img", { className: "portrait", src: PORTRAIT, alt: "", width: 32, height: 39 }), _jsxs("span", { className: "marque-texte", children: [_jsx("span", { children: "Agamites" }), versions && (_jsx("small", { className: "marque-version", title: versions.long, children: versions.court }))] })] }), _jsx("nav", { className: "menu", "aria-label": "Menu principal", children: menu
+    return (_jsxs(_Fragment, { children: [_jsxs("header", { className: "entete", ref: bandeau, children: [_jsxs("a", { className: "marque", href: "/", onClick: suivre('/', 'plateforme'), children: [_jsx("img", { className: "portrait", src: PORTRAIT, alt: "", width: 32, height: 39 }), _jsxs("span", { className: "marque-texte", children: [_jsx("span", { children: "Agamites" }), versions && (_jsx("small", { className: "marque-version", title: versions.long, children: versions.court }))] })] }), _jsx("nav", { className: "menu", "aria-label": "Menu principal", children: menu
                             .filter((e) => !e.reservee_inviteurs || p.peutInviter)
                             .filter((e) => pourProfils(e, p.profils))
                             .map((e) => e.disponible ? (_jsx("a", { href: e.chemin, "aria-current": active?.cle === e.cle ? 'page' : undefined, onClick: suivre(e.chemin, e.brique), children: e.texte }, e.cle)) : (_jsx("span", { className: "bientot", title: "Bient\u00F4t", children: e.texte }, e.cle))) }), _jsxs("div", { className: "compte", children: [p.presence !== false && _jsx(Presents, { ...(p.id ? { moi: p.id } : {}), nom: p.nom }), _jsx("button", { type: "button", className: "bascule-mode", onClick: basculer, title: sombre ? 'Passer en clair' : 'Passer en sombre', "aria-label": sombre ? 'Passer en clair' : 'Passer en sombre', children: sombre ? '☀' : '☾' }), _jsxs("a", { className: "compte-lien", href: "/compte", title: "Mon compte", "aria-current": chemin === '/compte' ? 'page' : undefined, onClick: suivre('/compte', 'plateforme'), children: [_jsx("span", { className: "initiale", "aria-hidden": "true", children: p.nom.slice(0, 1).toUpperCase() }), _jsx("span", { children: p.nom })] }), _jsx("button", { type: "button", className: "lien-bouton", onClick: p.surDeconnexion ??

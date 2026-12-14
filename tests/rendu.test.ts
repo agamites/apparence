@@ -104,3 +104,13 @@ test('qui est en ligne (1.12.0) : les autres en jetons aux initiales, pas soi-m�
   // Le Cadre les porte dans l'en-tête, sauf si on l'éteint (côté serveur, rien n'est encore lu : pas de jeton).
   assert.doesNotMatch(rendre({ presence: false }), /class="presents"/);
 });
+
+test('le bandeau du haut reste fixe, et une brique ne peut pas l’annuler (14/12)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../src/charte.css', import.meta.url), 'utf8');
+  const bloc = /\n\.entete \{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(bloc, /position: sticky !important;/);
+  assert.match(bloc, /top: 0 !important;/);
+  assert.match(css, /--hauteur-entete: 0px;/);
+  assert.match(rendre({}), /<header class="entete">/);
+});

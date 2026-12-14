@@ -96,10 +96,17 @@ p {
   background: var(--entete);
   border-bottom: 2px solid var(--encre);
   /* Le menu reste en place quand on fait défiler la page, dans les deux briques ; la page passe dessous et le trait
-     noir sert de frontière (depuis la 1.9.0 ; la Plateforme le faisait seule depuis la Table, lot 2). */
-  position: sticky;
-  top: 0;
+     noir sert de frontière (depuis la 1.9.0 ; la Plateforme le faisait seule depuis la Table, lot 2).
+     Décision d'Emmanuel du 14/12 : c'est une règle de la charte, qu'une brique ne peut pas annuler (d'où !important). Un
+     panneau collé en haut de l'écran se cale sous le bandeau avec top: var(--hauteur-entete), que le Cadre tient à jour. */
+  position: sticky !important;
+  top: 0 !important;
   z-index: 50;
+}
+:root {
+  /* 0 sans bandeau (une page ouverte seule, en fenêtre) ; le Cadre y met la hauteur réelle du bandeau dès qu'il
+     s'affiche. */
+  --hauteur-entete: 0px;
 }
 .marque {
   display: flex;

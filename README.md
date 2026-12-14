@@ -91,6 +91,22 @@ Les chemins de la brique Règles sont sous `/regles/` : `/regles/personnages`, `
 
 `Cadre` affiche `/lovecraft.jpg`, que la Plateforme sert à la racine du site : rien à faire en production. En développement local, copie `node_modules/@agamites/apparence/ressources/lovecraft.jpg` dans le dossier `public/` de ta brique.
 
+## Le bandeau du haut reste fixe (depuis la 1.13.0)
+
+Décision d'Emmanuel du 14/12 : dans les deux briques, le bandeau (`.entete`) reste en haut de l'écran et la page glisse dessous. **Exception : la Table** de la Plateforme garde son propre bandeau fin et son mode télé ; elle s'affiche sans le `Cadre`, donc sans ce bandeau, et la règle ne la touche pas. C'est une règle de la charte : `position: sticky` y est marqué `!important`, une brique ne peut pas l'annuler.
+
+Un panneau qui reste collé en haut de l'écran (colonne de filtres, sommaire, rail…) se cale **sous** le bandeau :
+
+```css
+.mon-panneau {
+  position: sticky;
+  top: calc(var(--hauteur-entete) + 12px);
+  max-height: calc(100vh - var(--hauteur-entete) - 24px);
+}
+```
+
+`--hauteur-entete` est tenue à jour par le `Cadre` (hauteur réelle du bandeau, même s'il passe sur deux lignes) ; elle vaut 0 sur une page sans bandeau (une fiche ouverte seule, en fenêtre).
+
 ## Publier une version
 
 ```
