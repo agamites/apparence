@@ -106,7 +106,10 @@ export function Cadre(p: CadreProps) {
     publier();
     const o = new ResizeObserver(publier);
     o.observe(b);
-    return () => o.disconnect();
+    return () => {
+      o.disconnect();
+      document.documentElement.style.removeProperty('--hauteur-entete');
+    };
   }, []);
   const sombre = modeAffiche(theme) === 'sombre';
   const basculer = () => {

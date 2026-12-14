@@ -93,7 +93,7 @@ Les chemins de la brique Règles sont sous `/regles/` : `/regles/personnages`, `
 
 ## Le bandeau du haut reste fixe (depuis la 1.13.0)
 
-Décision d'Emmanuel du 14/12 : dans les deux briques, le bandeau (`.entete`) reste en haut de l'écran et la page glisse dessous. C'est une règle de la charte : `position: sticky` y est marqué `!important`, une brique ne peut pas l'annuler.
+Décision d'Emmanuel du 14/12 : dans les deux briques, le bandeau (`.entete`) reste en haut de l'écran et la page glisse dessous. **Exception : la Table** de la Plateforme garde son propre bandeau fin et son mode télé ; elle s'affiche sans le `Cadre`, donc sans ce bandeau, et la règle ne la touche pas. C'est une règle de la charte : `position: sticky` y est marqué `!important`, une brique ne peut pas l'annuler.
 
 Un panneau qui reste collé en haut de l'écran (colonne de filtres, sommaire, rail…) se cale **sous** le bandeau :
 
