@@ -32,7 +32,8 @@ export function pourProfils(e: EntreeMenu, profils: readonly string[] = []): boo
 export const MENU: readonly EntreeMenu[] = [
   { cle: 'accueil', texte: 'Accueil', chemin: '/', brique: 'plateforme', disponible: true },
   { cle: 'personnages', texte: 'Personnages', chemin: '/regles/personnages', brique: 'regles', disponible: true },
-  { cle: 'magie', texte: 'Magie', chemin: '/regles/magie', brique: 'regles', disponible: false },
+  // Ouverte depuis la 1.14.0 (Emmanuel, 16/12/2026 : Albert veut faire ses essais, ses premières pages sont prêtes).
+  { cle: 'magie', texte: 'Magie', chemin: '/regles/magie', brique: 'regles', disponible: true },
   { cle: 'objets', texte: 'Objets', chemin: '/regles/objets', brique: 'regles', disponible: true },
   { cle: 'bestiaire', texte: 'Bestiaire', chemin: '/regles/bestiaire', brique: 'regles', disponible: true },
   { cle: 'mondes', texte: 'Mondes et PNJ', chemin: '/mondes', brique: 'plateforme', disponible: true },
