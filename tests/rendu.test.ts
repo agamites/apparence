@@ -27,11 +27,8 @@ test('« Atelier » seulement pour les admins et les correcteurs (1.10.0)', () =
 });
 
 test('une entrée pas encore construite est grisée, sans lien', () => {
-  const menu = MENU.map((e) => (e.cle === 'magie' ? { ...e, disponible: false } : e));
-  assert.match(rendre({ menu, chemin: '/' }), /<span class="bientot" title="Bientôt">Magie<\/span>/);
   const html = rendre({ chemin: '/' });
-  // Magie ouverte depuis la 1.14.0 (16/12/2026).
-  assert.match(html, /<a href="\/regles\/magie">Magie<\/a>/);
+  assert.match(html, /<span class="bientot" title="Bientôt">Magie<\/span>/);
   // Ouvertes depuis la 1.8.0 (brique Règles en ligne le 12/12/2026).
   assert.match(html, /<a href="\/regles\/bestiaire">Bestiaire<\/a>/);
   assert.match(html, /<a href="\/" aria-current="page">Accueil<\/a>/);
